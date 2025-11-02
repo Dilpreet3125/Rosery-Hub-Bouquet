@@ -1,0 +1,492 @@
+/* === Global Styles === */
+body {
+    font-family: Arial, sans-serif;
+    /* REMOVED: padding-right: -50%; (This was doing nothing good) */
+    background-image: url('images/qq2.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    margin: 0; /* Added to remove default margin */
+    padding: 0; /* Added to remove default padding */
+}
+
+/* REMOVED: p { font-size: 100px; } (This was breaking your layout) */
+
+* {
+    box-sizing: border-box;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 62px;
+    text-decoration: underline;
+    padding: 3%;
+    margin: 20px 0;
+}
+
+
+/* === Header and Navbar === */
+.header {
+    padding: 13px;
+    border: 10px solid black;
+    text-align: center;
+    color: brown;
+    background-image: url('images/zz.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-attachment: fixed;
+}
+
+.header h1 {
+    font-size: 85px;
+    /* Added from inline style */
+    font-family: 'Lucida Calligraphy', cursive;
+}
+
+.header p {
+    /* Added from inline style */
+    font-size: 35px;
+    font-family: 'Lucida Calligraphy', cursive;
+    /* Added to override any other p rules */
+    margin: 0;
+}
+
+.navbar {
+    overflow: hidden;
+    background-color: black;
+    /* Added for sticky header effect */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: underline;
+}
+
+.navbar a.right {
+    float: right;
+}
+
+.navbar a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+/* === About Us Section (index.html) === */
+.about-us-section {
+    width: 100%;
+    padding: 90px 0;
+    background: transparent;
+}
+
+/* This is the new Flexbox container */
+#about-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* Allows items to wrap on small screens */
+    gap: 40px; /* Space between image and text */
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.about-us-image {
+    /* All styles moved from inline */
+    height: 550px;
+    width: 450px;
+    max-width: 100%; /* Make image responsive */
+    border: 10px solid black;
+    margin: 0; /* Removed large margins */
+    object-fit: cover;
+}
+
+.text {
+    flex: 1; /* Allows text to grow */
+    min-width: 300px; /* Ensures text block doesn't get too small */
+    max-width: 600px;
+}
+
+.text h2 {
+    font-size: 90px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    /* REMOVED magic number positioning */
+}
+
+.text h5 {
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    /* REMOVED magic number positioning */
+}
+
+.text p {
+    font-size: 21px;
+    line-height: 25px;
+    letter-spacing: 1px;
+    /* REMOVED magic number positioning */
+}
+
+
+/* === Slideshow (index.html) === */
+#slideshow {
+    overflow: hidden;
+    height: 510px;
+    width: 728px;
+    max-width: 90%; /* Make it responsive */
+    margin: 0 auto;
+    border: 4px solid black;
+}
+
+.slide {
+    float: left;
+    height: 510px;
+    width: 728px;
+}
+
+.slide-wrapper {
+    width: calc(728px * 4);
+    animation: slide 10s ease infinite;
+}
+
+.slide:nth-child(1) {
+    background-image: url("images/slide.1.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.slide:nth-child(2) {
+    background-image: url('images/slide.2.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.slide:nth-child(3) {
+    background-image: url('images/slide2.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.slide:nth-child(4) {
+    background-image: url('images/slide3.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+@keyframes slide {
+    20% {
+        margin-left: 0px;
+    }
+    40% {
+        margin-left: calc(-728px * 1);
+    }
+    60% {
+        margin-left: calc(-728px * 2);
+    }
+    80% {
+        margin-left: calc(-728px * 3);
+    }
+}
+
+
+/* === Product Page (product.html) === */
+
+.product-section {
+    /* Style from inline attribute */
+    background-image: url('images/992.jpg');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-attachment: fixed;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#product-heading {
+    /* Styles from inline attribute */
+    text-align: center;
+    font-family: 'Bell MT', serif;
+    font-size: 90px;
+    text-decoration: underline;
+    /* Replaced position:relative/top with padding */
+    padding-top: 100px;
+    margin-bottom: 50px;
+    color: #333; /* Added color for visibility */
+}
+
+/* THIS IS THE NEW CSS GRID LAYOUT
+  It replaces all the 'position: relative' inline styles
+*/
+.product-grid {
+    display: grid;
+    /* Creates responsive columns:
+       - They will auto-fit
+       - Each column will be a minimum of 300px
+       - They will share space equally (1fr)
+    */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px; /* Space between cards */
+    max-width: 1400px; /* Limit the max width of the grid */
+    margin: 0 auto; /* Center the grid on the page */
+}
+
+.card {
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    max-width: 350px; /* Set max-width, grid will handle the rest */
+    margin: auto;
+    text-align: center;
+    background-color: white; /* Added background */
+    border: 2px solid black; /* Style from inline */
+    /* ALL 'position', 'left', 'right', 'bottom', 'top' styles REMOVED */
+}
+
+.card img:hover {
+    transform: scale(1.04);
+}
+
+.price {
+    color: brown;
+    font-size: 22px;
+}
+
+.card button {
+    border: none;
+    outline: 0;
+    padding: 12px;
+    color: white;
+    background-color: #000;
+    text-align: center;
+    cursor: pointer;
+    width: 100%;
+    font-size: 18px;
+}
+
+.card button:hover {
+    opacity: 0.7;
+}
+
+/* === Contact Page (contact.html) === */
+.contact-container {
+    /* Style from inline attribute */
+    border: 10px solid black;
+    border-radius: 5px;
+    background-color: transparent;
+    padding: 4%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.contact-heading {
+    /* Style from inline attribute */
+    text-align: center;
+}
+.contact-heading h2 {
+    /* Style from inline attribute */
+    font-size: 85px;
+    font-family: 'Times New Roman', Times, serif;
+    margin-bottom: 10px;
+}
+.contact-heading p {
+    /* Style from inline attribute */
+    font-size: 35px;
+    font-family: 'Times New Roman', Times, serif;
+    margin-top: 0;
+}
+
+.contact-image {
+    width: 80%;
+    border: 2px solid black;
+    /* Added to center it in its column */
+    display: block;
+    margin: 0 auto;
+}
+
+/* Style inputs */
+input[type=text], select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    resize: vertical;
+}
+
+input[type=submit] {
+    background-color: #04AA6D;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+input[type=submit]:hover {
+    background-color: #45a049;
+}
+
+/* Create two columns that float next to eachother */
+.column {
+    float: left;
+    width: 50%;
+    margin-top: 6px;
+    padding: 20px;
+}
+
+/* Clear floats after the columns */
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* === Thank You Page (thanku.html) === */
+.thankyou-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #f4f4f4;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 20px;
+}
+.wrapper-1 {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.wrapper-2 {
+    padding: 30px;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+.wrapper-2 h1 {
+    font-size: 3em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+.wrapper-2 p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.6;
+}
+.go-home {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 30px;
+    background-color: #04AA6D;
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.go-home:hover {
+    background-color: #038a5a;
+}
+
+
+/* === Footer === */
+.footer {
+    position: relative;
+    width: 100%;
+    background: black;
+    min-height: 300px;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 200px; /* This can cause a big empty space, adjust as needed */
+}
+
+.social-icon,
+.menu {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+    flex-wrap: wrap;
+}
+
+.social-icon__item,
+.menu__item {
+    list-style: none;
+}
+
+.social-icon__link {
+    font-size: 2rem;
+    color: #fff;
+    margin: 0 10px;
+    display: inline-block;
+    transition: 0.5s;
+}
+.social-icon__link:hover {
+    transform: translateY(-10px);
+}
+
+.menu__link {
+    font-size: 1.2rem;
+    color: #fff;
+    margin: 0 10px;
+    display: inline-block;
+    transition: 0.5s;
+    text-decoration: none;
+    opacity: 0.75;
+    font-weight: 300;
+}
+
+.menu__link:hover {
+    opacity: 1;
+}
+
+.footer p {
+    color: #fff;
+    margin: 15px 0 10px 0;
+    font-size: 1rem;
+    font-weight: 300;
+}
+  
+
+/* === Responsive Layout === */
+@media screen and (max-width: 600px) {
+    /* Make contact form columns stack */
+    .column, input[type=submit] {
+      width: 100%;
+      margin-top: 0;
+    }
+    .contact-image {
+        width: 100%;
+    }
+
+    /* Stack navbar links */
+    .navbar a {
+        float: none;
+        width: 100%;
+        text-align: left;
+    }
+    .navbar a.right {
+        float: none;
+    }
+
+    /* Adjust slideshow size */
+    #slideshow {
+        height: 300px;
+        width: 100%;
+    }
+    .slide {
+        height: 300px;
+        width: 100%;
+    }
+    /* This keyframe logic will break with responsive widths. 
+       A Javascript-based slider is recommended for responsiveness. */
+}
